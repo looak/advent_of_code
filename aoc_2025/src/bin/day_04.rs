@@ -5,7 +5,7 @@ fn load_warehouse() -> (Vec<bool>, usize)
 {
     let mut result: Vec<bool> = Vec::new();
     // open file warehouse.dbg.txt and read lines into a vector
-    let file = std::fs::read_to_string("./src/paper_rolls.txt").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_04.txt")).expect("Unable to read file");
     for line in file.lines() {
         println!("{}", line);
         result.push(false); // sentinal wall
@@ -31,7 +31,7 @@ fn load_warehouse() -> (Vec<bool>, usize)
     return (grid, file.lines().count()+2);
 }
 
-pub fn execute()
+fn main()
 {
     println!("Hello Day Four !");
     let (mut back_warehouse, rows) = load_warehouse();

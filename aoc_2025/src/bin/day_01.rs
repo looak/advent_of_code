@@ -4,11 +4,11 @@ use std::io::prelude::*;
 fn load_lock_combination() -> Vec<String>
 {
     // open file lock-combination.txt and read lines into a vector
-    let file = std::fs::read_to_string("./src/lock-combination.txt").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_01.txt")).expect("Unable to read file");
     return file.lines().map(|line| line.to_string()).collect();
 }
 
-pub fn execute()
+fn main()
 {
     println!("Hello, Day One!");
     let filename = "./output.log";

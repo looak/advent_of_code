@@ -1,7 +1,7 @@
 fn load_batteries() -> Vec<String>
 {
     // open file batteries.txt and read lines into a vector
-    let file = std::fs::read_to_string("./src/batteries.dbg.txt").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_03.txt")).expect("Unable to read file");
     return file.lines().map(|line| line.to_string()).collect();
 }
 
@@ -34,7 +34,7 @@ fn find_largest_capacity(battery: &String) -> u64
     return largest;
 }
 
-pub fn execute()
+fn main()
 {
     println!("Hello Day Three !");
     let batteries = load_batteries();

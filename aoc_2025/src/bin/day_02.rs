@@ -1,7 +1,7 @@
 fn load_ids() -> Vec<String>
 {
     // open file ids.txt and read lines into a vector
-    let file = std::fs::read_to_string("./src/db_ids_day_two.txt").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_02.txt")).expect("Unable to read file");
     // comma seperated values
     return file.lines().flat_map(|line| line.split(',').map(|s| s.to_string()).collect::<Vec<String>>()).collect();
 }
@@ -52,7 +52,7 @@ fn validate(number: u64) -> bool
     return true;
 }
 
-pub fn execute()
+fn main()
 {
     println!("Hello, Day Two!");
     let mut sum: u64 = 0;

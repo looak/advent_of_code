@@ -88,7 +88,7 @@ impl ProblemBuilder {
 }
 
 fn load_problems() -> Vec<Problem> {
-    let file = std::fs::read_to_string("./src/math_problems.db").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_06.txt")).expect("Unable to read file");
     let mut problems_builder = ProblemBuilder::new();
     for line in file.lines() {
         problems_builder.parse_line(line);
@@ -98,7 +98,7 @@ fn load_problems() -> Vec<Problem> {
     problems_builder.collect()
 }
 
-pub fn execute() {
+fn main() {
     println!("Hello Day Six!");
     let problems = load_problems();
     problems.iter().for_each(|p| println!("{:?}", p));

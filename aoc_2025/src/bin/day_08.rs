@@ -81,7 +81,7 @@ impl Circuit {
 }
 
 fn load_points() -> Vec<Point> {
-    let file_content = fs::read_to_string("./src/electrical_junctions.txt")
+    let file_content = fs::read_to_string(aoc_helpers::input_path!("day_08.txt"))
         .expect("Unable to read file");
 
     let points: Vec<Point> = file_content
@@ -116,7 +116,7 @@ fn compute_edges(points: &[Point]) -> Vec<Edge> {
     edges
 }
 
-pub fn execute() {
+fn main() {
     println!("Hello Day Eight!");
     let points = load_points();
     let n = points.len();

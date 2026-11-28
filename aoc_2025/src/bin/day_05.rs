@@ -19,7 +19,7 @@ impl Range {
 
 fn load_database() -> (Vec<Range>, Vec<u64>) {
     // open file database.txt and read lines into a vector
-    let file = std::fs::read_to_string("./src/ingredients.db").expect("Unable to read file");
+    let file = std::fs::read_to_string(aoc_helpers::input_path!("day_05.txt")).expect("Unable to read file");
     let mut ranges: Vec<Range> = Vec::new();
     let mut values: Vec<u64> = Vec::new();
 
@@ -39,7 +39,7 @@ fn load_database() -> (Vec<Range>, Vec<u64>) {
     return (ranges, values);
 }
 
-pub fn execute() {
+fn main() {
     println!("Hello Day Five!");
     let (mut ranges, _) = load_database();
     

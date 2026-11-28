@@ -28,7 +28,7 @@ impl GridNode {
 
 fn load_grid() -> (Vec<GridNode>, usize) {
     // 1. Read the file (imperative step, fine for I/O)
-    let file_content = fs::read_to_string("./src/beam.txt")
+    let file_content = fs::read_to_string(aoc_helpers::input_path!("day_07.txt"))
         .expect("Unable to read file");
 
     let width = file_content
@@ -72,7 +72,7 @@ fn draw_grid(grid: &Vec<GridNode>, width: usize) {
     println!();
 }
 
-pub fn execute() {
+fn main() {
     println!("Hello Day Seven!");
 
     let (mut grid, width) = load_grid();
